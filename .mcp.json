@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "proea": {
+      "type": "http",
+      "url": "https://proea.app/api/mcp"
+    }
+  }
+}

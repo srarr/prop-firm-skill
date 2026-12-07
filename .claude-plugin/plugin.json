@@ -1,0 +1,20 @@
+{
+  "name": "prop-firm-skill",
+  "version": "1.0.0",
+  "description": "Claude skills for prop firm traders: replay a backtest's trades against a Topstep, Apex, Lucid, FTMO or FundedNext challenge, check a payout's consistency rule on the account's export, plan the day under the loss limits, check news windows, contract caps and bot rules. Free, no account; every rule carries its source and read date.",
+  "author": {
+    "name": "ProEA",
+    "url": "https://proea.app"
+  },
+  "homepage": "https://proea.app/en/tools/tv-backtest-prop-simulator",
+  "repository": "https://github.com/srarr/prop-firm-skill",
+  "license": "MIT",
+  "keywords": [
+    "trading",
+    "prop-firm",
+    "futures",
+    "forex",
+    "backtest",
+    "mcp"
+  ]
+}
