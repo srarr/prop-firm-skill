@@ -9,6 +9,7 @@
   "homepage": "https://proea.app/en/tools/tv-backtest-prop-simulator",
   "repository": "https://github.com/srarr/prop-firm-skill",
   "license": "MIT",
+  "privacyPolicyUrl": "https://proea.app/en/legal/privacy",
   "keywords": [
     "trading",
     "prop-firm",
