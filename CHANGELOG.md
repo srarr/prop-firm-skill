@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Four commands that read your own account: `prop-account`, `prop-mt5`, `prop-autopsy`, `prop-firms`. What today can still lose on a live account from its daily results, the same from an MT5 or cTrader account's own history, the day and the rule a failed account ended on from its trade export, and the firms whose pages allow an EA, a VPS, a VPN or a trade copier.
+- They run on two tools the free server added, `prop_account_status` and `prop_firm_finder`. No account, as before.
+
 ## 1.0.1
 
 - Every skill's description now says when it applies ("Use when someone asks …").

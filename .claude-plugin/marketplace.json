@@ -1,7 +1,7 @@
 {
   "name": "prop-firm-skill",
-  "description": "Claude skills for prop firm traders: replay a TradingView or MT5 backtest's trades against a Topstep, Apex, Lucid, FTMO or FundedNext challenge, check a payout's consistency rule on the account's export, plan the day under the loss limits, check news windows, contract caps, and bot, copier and VPS rules. No account or API key; every rule carries its source and read date.",
-  "version": "1.0.1",
+  "description": "Claude skills for prop firm traders: replay a TradingView or MT5 backtest's trades against a Topstep, Apex, Lucid, FTMO or FundedNext challenge, check a payout's consistency rule on the account's export, read what a live account can still lose today from its own results, plan the day under the loss limits, check news windows, contract caps, and bot, copier and VPS rules. No account or API key; every rule carries its source and read date.",
+  "version": "1.1.0",
   "owner": {
     "name": "ProEA",
     "url": "https://proea.app"
@@ -10,8 +10,8 @@
     {
       "name": "prop-firm-skill",
       "source": "./",
-      "description": "Claude skills for prop firm traders: replay a TradingView or MT5 backtest's trades against a Topstep, Apex, Lucid, FTMO or FundedNext challenge, check a payout's consistency rule on the account's export, plan the day under the loss limits, check news windows, contract caps, and bot, copier and VPS rules. No account or API key; every rule carries its source and read date.",
-      "version": "1.0.1",
+      "description": "Claude skills for prop firm traders: replay a TradingView or MT5 backtest's trades against a Topstep, Apex, Lucid, FTMO or FundedNext challenge, check a payout's consistency rule on the account's export, read what a live account can still lose today from its own results, plan the day under the loss limits, check news windows, contract caps, and bot, copier and VPS rules. No account or API key; every rule carries its source and read date.",
+      "version": "1.1.0",
       "category": "finance",
       "tags": [
         "trading",

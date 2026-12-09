@@ -1,12 +1,12 @@
 # The Prop Firm skill
 
-10 Claude skills for prop firm traders: replay your backtest against a challenge's rules, plan the day under the loss limits, check the news window, the contract cap and the bot rules, and check a payout's consistency rule on your own trade export.
+14 Claude skills for prop firm traders: replay your backtest against a challenge's rules, plan the day under the loss limits, check the news window, the contract cap and the bot rules, and check a payout's consistency rule on your own trade export.
 
 Free, MIT, no signup, no API key. The skills call ProEA's hosted MCP server (`https://proea.app/api/mcp`, read-only), which the plugin connects: nothing to install or run on your machine. One exception: the consistency check has your agent fetch the firm's own help-center pages with curl and read them with python3 on your machine (or with its web fetch tool where python3 isn't installed), so the rule it checks is the one the firm states that day.
 
 The main one is the **Challenge Time Machine**. Give it the trade list from a TradingView or MT5 backtest and it replays the trades in the order they happened, by the firm's trading day, against Topstep's, Apex's, Lucid's, FTMO's or FundedNext's rules as the firm's own page states them, with the date it was read: the day the challenge would have passed, or the rule and the day that would have ended it. Then it counts how many of the challenges it knows the same trades pass and fail.
 
-The others plan a futures prop day around the firm's flat times and loss limits, run five checks before an FTMO trade, check trade times against news windows, list every futures firm's contract cap and bot rules, and say which firms would pay out this cycle. At payout, the consistency check has your agent read the firm's own pages at the time of the call, then runs your account's export since the last payout on the terms they state, and lists each term that differs from ProEA's dated reading of FundedNext, Funding Pips, Alpha Futures and MyFundedFutures. The other rules come with the firm's own page and the date it was read.
+The others plan a futures prop day around the firm's flat times and loss limits, run five checks before an FTMO trade, check trade times against news windows, list every futures firm's contract cap and bot rules, and say which firms would pay out this cycle. Four read your own account: what each account can still lose today, from its daily results or from your MT5 or cTrader platform's own history; the day and the rule that ended a failed account, from its trade export; and the firms whose own pages allow your EA, VPS or trade copier. At payout, the consistency check has your agent read the firm's own pages at the time of the call, then runs your account's export since the last payout on the terms they state, and lists each term that differs from ProEA's dated reading of FundedNext, Funding Pips, Alpha Futures and MyFundedFutures. The other rules come with the firm's own page and the date it was read.
 
 Nothing here places a trade.
 
@@ -29,7 +29,7 @@ claude mcp add --transport http --scope user proea-free https://proea.app/api/mc
 
 Another app (claude.ai, ChatGPT, Cursor, VS Code): add `https://proea.app/api/mcp` as an MCP server or custom connector, then paste a skill's `SKILL.md` into the chat when you need it.
 
-## The ten
+## The 14
 
 | command | job | what it does |
 |---|---|---|
@@ -41,6 +41,10 @@ Another app (claude.ai, ChatGPT, Cursor, VS Code): add `https://proea.app/api/mc
 | `/prop-firm-skill:prop-limits` | Contract caps | One row per futures prop firm: today's contract cap, how many contracts fit under the loss limits for a given stop, what holds the size down, and the date the rules were read. |
 | `/prop-firm-skill:prop-bots` | Bot rules | Each futures prop firm's rule on bots and automated orders, then the trade copier and VPS rules of those that allow them, quoted from the firm's own pages with read dates. |
 | `/prop-firm-skill:prop-payout` | Payout check | Each prop firm's payout rules applied to this cycle's gain and largest day: which firms would pay out, and the rule that blocks the others. |
+| `/prop-firm-skill:prop-account` | Account status | Each prop account's daily results (or its trade export) read against its rules: the balance, the max loss line, what today can still lose, what is still needed to pass, the consistency cap, and how many full stops fit today's room. |
+| `/prop-firm-skill:prop-mt5` | MT5 or cTrader account | A prop account's closed deals read through the trading platform's own MCP server (MetaTrader 5 or cTrader), added up by trading day and read against the challenge's rules: what today can still lose, what is still needed to pass, and the full stops that fit. |
+| `/prop-firm-skill:prop-autopsy` | Failed account review | A failed prop account's trade export read against its rules, trade by trade: the day and the rule that ended it, the trade that reached the line, and each day's close before it. |
+| `/prop-firm-skill:prop-firms` | Firm finder | The prop firms whose own pages allow an expert adviser, a VPS, a VPN or a trade copier, for the conditions named: allowed, allowed with conditions, not settled or refused, each reading quoted with the date it was read. |
 | `/prop-firm-skill:prop-consistency` | Consistency check | Reads the firm's pages at the time of the call, then runs your trade export since the last payout on the terms they state: met or not yet, the gain still needed, and each term that differs from ProEA's dated reading. |
 | `/prop-firm-skill:prop-ruin` | Max-loss check | The share of simulated trade sequences that touch your account's max loss, for your win rate, reward and risk a trade. |
 
@@ -55,7 +59,9 @@ Put your own case after the command in plain words, for example:
 ```
 prop-backtest -> prop-timemachine -> prop-ruin        (before you start a challenge)
 prop-day / prop-desk -> prop-news              (on a trading day)
-prop-limits, prop-bots              (choosing a firm)
+prop-account / prop-mt5              (each morning, on a live account)
+prop-autopsy              (after an account's rules ended it)
+prop-limits, prop-bots, prop-firms              (choosing a firm)
 prop-payout, prop-consistency        (at payout)
 ```
 
