@@ -1,6 +1,6 @@
 ---
 name: prop-desk
-description: "Five checks before a trade on an FTMO account: the killzone now and next, FTMO's news window, where the day's high and low formed most often, the lots the risk allows, and whether holding overnight or over the weekend is allowed; then a go, wait or stand-aside memo with no direction call."
+description: "Five checks before a trade on an FTMO account: the killzone now and next, FTMO's news window, where the day's high and low formed most often, the lots the risk allows, and whether holding overnight or over the weekend is allowed; then a go, wait or stand-aside memo with no direction call. Use when someone is about to take a trade on an FTMO account and asks whether anything stands in the way now, what lot size their risk allows, or whether they may hold it overnight or over the weekend."
 argument-hint: "[instrument, FTMO account, time zone, risk, stop]"
 disable-model-invocation: true
 ---

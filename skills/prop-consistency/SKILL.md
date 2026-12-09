@@ -1,6 +1,6 @@
 ---
 name: prop-consistency
-description: "Payout consistency check on the firm's rule as its pages state it today: the firm's own pages read at the time of the call, then the account's trade export since the last payout run on those terms. Met or not yet, the largest day's share against the line, the gain still needed, the other conditions, and each term that differs from ProEA's dated reading of FundedNext, Funding Pips, Alpha Futures or MyFundedFutures. Any firm."
+description: "Payout consistency check on the firm's rule as its pages state it today: the firm's own pages read at the time of the call, then the account's trade export since the last payout run on those terms. Met or not yet, the largest day's share against the line, the gain still needed, the other conditions, and each term that differs from ProEA's dated reading of FundedNext, Funding Pips, Alpha Futures or MyFundedFutures. Any firm. Use when someone asks whether they meet a prop firm's consistency rule, whether they can request a payout, or how much more they have to make before one day stops being too large a share."
 argument-hint: "[trade file, the firm, the account and stage, its size, the cycle's first day]"
 ---
 

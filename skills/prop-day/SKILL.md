@@ -1,6 +1,6 @@
 ---
 name: prop-day
-description: "Whether the futures market is open and when that changes, when the firm requires you flat, how many contracts fit under its loss limits, what the stop is worth, and whether a roll is near."
+description: "Whether the futures market is open and when that changes, when the firm requires you flat, how many contracts fit under its loss limits, what the stop is worth, and whether a roll is near. Use when someone is about to trade futures on a prop account (Topstep, Apex, Lucid, Tradeify and others) and asks how many contracts they can trade, whether the market is open, when they have to be flat, or what their stop costs."
 argument-hint: "[contract, firm and account, time zone, stop]"
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: prop-bots
-description: "Each futures prop firm's rule on bots and automated orders, then the trade copier and VPS rules of those that allow them, quoted from the firm's own pages with read dates."
+description: "Each futures prop firm's rule on bots and automated orders, then the trade copier and VPS rules of those that allow them, quoted from the firm's own pages with read dates. Use when someone asks which prop firms allow bots, algo trading, a trade copier or a VPS, or whether an EA or TradingView alerts may trade a funded account."
 argument-hint: "[anything to narrow it]"
 disable-model-invocation: true
 ---

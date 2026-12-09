@@ -1,6 +1,6 @@
 ---
 name: prop-limits
-description: "One row per futures prop firm: today's contract cap, how many contracts fit under the loss limits for a given stop, what holds the size down, and the date the rules were read."
+description: "One row per futures prop firm: today's contract cap, how many contracts fit under the loss limits for a given stop, what holds the size down, and the date the rules were read. Use when someone asks how many contracts each futures prop firm allows, compares contract caps or scaling plans across firms, or asks which firm fits the size they trade."
 argument-hint: "[account size, contract, stop]"
 ---
 

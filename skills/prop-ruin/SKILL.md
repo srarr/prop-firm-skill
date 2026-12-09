@@ -1,6 +1,6 @@
 ---
 name: prop-ruin
-description: "Max-loss check: the share of simulated trade sequences that touch a prop account's max loss, for a win rate, an average win in R and a risk per trade."
+description: "Max-loss check: the share of simulated trade sequences that touch a prop account's max loss, for a win rate, an average win in R and a risk per trade. Use when someone asks how likely their win rate and risk per trade are to hit a prop account's max loss or drawdown limit, or how much to risk a trade to stay above it."
 argument-hint: "[win rate, average win in R, risk per trade, the account's max loss]"
 disable-model-invocation: true
 ---

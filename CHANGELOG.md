@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Every skill's description now says when it applies ("Use when someone asks …").
+- The plugin manifest: a description that names the firms and the jobs, a display name ("ProEA Prop Firm Skills") and 25 keywords.
+
 ## 1.0.0
 
 - The Challenge Time Machine (`/prop-firm-skill:prop-timemachine`) on the free server's `prop_challenge_replay`: prop challenge replay of a backtest's trades, against 7 challenges.

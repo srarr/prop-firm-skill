@@ -1,6 +1,6 @@
 ---
 name: prop-payout
-description: "Each prop firm's payout rules applied to this cycle's gain and largest day: which firms would pay out, and the rule that blocks the others."
+description: "Each prop firm's payout rules applied to this cycle's gain and largest day: which firms would pay out, and the rule that blocks the others. Use when someone gives a cycle's gain and largest day and asks whether they can request a payout, which prop firm would pay them, or whether a consistency rule or a buffer blocks it."
 argument-hint: "[account size, this cycle's gain, largest day]"
 disable-model-invocation: true
 ---

@@ -1,6 +1,6 @@
 ---
 name: prop-news
-description: "Each trade time checked against a prop firm's news window (FTMO, The5ers or FundedNext), with the release behind any hit and the firm's rule quoted."
+description: "Each trade time checked against a prop firm's news window (FTMO, The5ers or FundedNext), with the release behind any hit and the firm's rule quoted. Use when someone asks whether a trade broke a prop firm's news rule, whether they may trade around CPI, NFP or FOMC on an FTMO, The5ers or FundedNext account, or gives trade times to check."
 argument-hint: "[firm and account, instrument, trade times with zone]"
 disable-model-invocation: true
 ---

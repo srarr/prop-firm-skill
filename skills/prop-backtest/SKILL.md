@@ -1,6 +1,6 @@
 ---
 name: prop-backtest
-description: "Rules in plain words turned into a backtest on the bars of a CSV: the indicators on the last bar, the trades and results with an out-of-sample part and the fill rules, then the result's win rate and reward through a Monte Carlo of the next 100 trades."
+description: "Rules in plain words turned into a backtest on the bars of a CSV: the indicators on the last bar, the trades and results with an out-of-sample part and the fill rules, then the result's win rate and reward through a Monte Carlo of the next 100 trades. Use when someone describes a strategy in words, has a price file (CSV), and asks to backtest it, how it would have done, or how the next trades could go."
 argument-hint: "[rules in plain words; attach the price CSV]"
 disable-model-invocation: true
 ---
