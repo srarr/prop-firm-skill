@@ -1,6 +1,6 @@
 ---
 name: prop-desk
-description: "Five checks before a trade on an FTMO account: the killzone now and next, FTMO's news window, where the day's high and low formed most often, the lots the risk allows, and whether holding overnight or over the weekend is allowed; then a go, wait or stand-aside memo with no direction call. Use when someone is about to take a trade on an FTMO account and asks whether anything stands in the way now, what lot size their risk allows, or whether they may hold it overnight or over the weekend."
+description: "Five checks before a trade on an FTMO account: the killzone now and next, FTMO's news window, where the day's high and low formed most often, the lots the risk allows, and whether holding overnight or over the weekend is allowed, in one memo with each answer's date. Use when someone is about to take a trade on an FTMO account and asks whether anything stands in the way now, what lot size their risk allows, or whether they may hold it overnight or over the weekend."
 argument-hint: "[instrument, FTMO account, time zone, risk, stop]"
 disable-model-invocation: true
 ---
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Answer with ProEA's tools, not from memory: prop firm rules change every few weeks, and session times move with daylight saving.
 
-**The question, as written for the example:** Using ProEA, run a pre-trade desk check for XAUUSD on a funded FTMO 100K account (Standard) from Bangkok, risking 0.5% with an USD 8 stop per ounce. Session desk: am I in a killzone now, and when is the next one? News desk: is FTMO's news window in force, and when is the next one? Stats desk: which killzone held gold's daily high and low most often? Risk desk: how many lots fit? Rules desk: may I hold overnight and over the weekend? Then write the desk memo: go, wait or stand aside, and why, without calling a direction.
+**The question, as written for the example:** Using ProEA, run a pre-trade desk check for XAUUSD on a funded FTMO 100K account (Standard) from Bangkok, risking 0.5% with an USD 8 stop per ounce. Session desk: am I in a killzone now, and when is the next one? News desk: is FTMO's news window in force, and when is the next one? Stats desk: which killzone held gold's daily high and low most often? Risk desk: how many lots fit? Rules desk: may I hold overnight and over the weekend? Then put the five desks' answers in one memo, each with its date.
 
 **The human's own case:** $ARGUMENTS
 

@@ -28,4 +28,4 @@ The trades of one backtest (GOOG daily bars, 2004-08-19 to 2013-03-01: the GOOG.
 
 **Limits, as the tool states them:** Closed trades only: open P&L inside a trade (unless worst_open_loss is read, a worst-case bound), two trades open at once, news and contract-size rules and payout-stage rules are not replayed. A trading day here is a day a trade closed; a firm that counts the day a position opens (FTMO does) can count the minimum days differently when trades are held overnight. Rules are simplified and change: the firm's own dashboard decides. A past backtest's replay is not a forecast.
 
-The page: https://proea.app/en/tools/tv-backtest-prop-simulator
+The page: [proea.app/en/tools/tv-backtest-prop-simulator](https://proea.app/en/tools/tv-backtest-prop-simulator?utm_source=github&utm_medium=readme&utm_campaign=prop_firm_skill&utm_content=example)

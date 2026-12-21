@@ -31,7 +31,7 @@ A firm can reword its rule any day, so every run reads the firm's own pages at t
    - Trading days and winning days: how many, and the least a winning day must make (a flat amount or a share of the account).
    - A cushion that can't be withdrawn, the largest losing trade against the largest winning one, a largest day carried from an earlier cycle.
    - The firm's trading day: when it opens, on the clock the trade file is written in.
-   - Two of the firm's pages that say it differently (a help article against the Terms): name both, and plan on the stricter.
+   - Two of the firm's pages that say it differently (a help article against the Terms): the stricter one is the one to plan on.
 
    Put them in `rule`: `line_pct` (null where the stage has no share rule), `on_the_line` (`passes` or `fails`, from the wording), and where a page states one, `target_usd`, `cycle_minimum_usd`, `min_trading_days`, `winning_days` (`count` and `min_usd` or `min_pct_of_size`), `growth_pct_of_balance`, `cushion_pct`, `largest_day_carries_across_cycles`, `largest_loss_not_bigger_than_largest_win`. Every value comes from a sentence you quoted; a term no page states stays out. Where two pages disagree, use the stricter, and name both in the answer.
 4. **Run the check on those terms, sending the file's bytes, never retyped rows.** With a shell, jq reads the file into the request and curl posts it, so the rows never pass through your context. The `rule` here is only the shape; yours comes from step 3:

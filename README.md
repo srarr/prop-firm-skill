@@ -2,11 +2,11 @@
 
 14 Claude skills for prop firm traders: replay your backtest against a challenge's rules, plan the day under the loss limits, check the news window, the contract cap and the bot rules, and check a payout's consistency rule on your own trade export.
 
-Free, MIT, no signup, no API key. The skills call ProEA's hosted MCP server (`https://proea.app/api/mcp`, read-only), which the plugin connects: nothing to install or run on your machine. One exception: the consistency check has your agent fetch the firm's own help-center pages with curl and read them with python3 on your machine (or with its web fetch tool where python3 isn't installed), so the rule it checks is the one the firm states that day.
+Free, MIT, no signup, no API key. The skills call ProEA's hosted MCP server (`https://proea.app/api/mcp`, read-only, 10 tool calls in 24 hours for one network without an account), which the plugin connects: nothing to install or run on your machine. One exception: the consistency check has your agent fetch the firm's own help-center pages with curl and read them with python3 on your machine (or with its web fetch tool where python3 isn't installed), so the rule it checks is the one the firm states that day.
 
 The main one is the **Challenge Time Machine**. Give it the trade list from a TradingView or MT5 backtest and it replays the trades in the order they happened, by the firm's trading day, against Topstep's, Apex's, Lucid's, FTMO's or FundedNext's rules as the firm's own page states them, with the date it was read: the day the challenge would have passed, or the rule and the day that would have ended it. Then it counts how many of the challenges it knows the same trades pass and fail.
 
-The others plan a futures prop day around the firm's flat times and loss limits, run five checks before an FTMO trade, check trade times against news windows, list every futures firm's contract cap and bot rules, and say which firms would pay out this cycle. Four read your own account: what each account can still lose today, from its daily results or from your MT5 or cTrader platform's own history; the day and the rule that ended a failed account, from its trade export; and the firms whose own pages allow your EA, VPS or trade copier. At payout, the consistency check has your agent read the firm's own pages at the time of the call, then runs your account's export since the last payout on the terms they state, and lists each term that differs from ProEA's dated reading of FundedNext, Funding Pips, Alpha Futures and MyFundedFutures. The other rules come with the firm's own page and the date it was read.
+The others plan a futures prop day around the firm's flat times and loss limits, run five checks before an FTMO trade, check trade times against news windows, list every futures firm's contract cap and bot rules, and say which firms would pay out this cycle. Four read your own account: what each account can still lose today, from its daily results or from your MT5 or cTrader platform's own history; the day and the rule that ended a failed account, from its trade export; and the firms whose own pages allow your EA, VPS or trade copier. At payout, the consistency check has your agent read the firm's own pages at the time of the call, then runs your account's export since the last payout on the terms they state, and lists each term that differs from ProEA's dated reading of FundedNext, Funding Pips, Alpha Futures and MyFundedFutures. Most other rules come with the firm's own page and the date it was read.
 
 Nothing here places a trade.
 
@@ -27,7 +27,11 @@ cp -r prop-firm-skill/skills/prop-* ~/.claude/skills/
 claude mcp add --transport http --scope user proea-free https://proea.app/api/mcp
 ```
 
-Another app (claude.ai, ChatGPT, Cursor, VS Code): add `https://proea.app/api/mcp` as an MCP server or custom connector, then paste a skill's `SKILL.md` into the chat when you need it.
+Another app: in Cursor or VS Code add `https://proea.app/api/mcp` as an MCP server. In claude.ai or ChatGPT add `https://proea.app/api/agent/mcp` as a custom connector and sign in to ProEA when it asks: those two call from their own cloud, where the 10 calls without an account are shared with everyone else who uses ProEA there. Then paste a skill's `SKILL.md` into the chat when you need it.
+
+**Every ProEA command, not only the prop ones:** [srarr/proea-agent-kit](https://github.com/srarr/proea-agent-kit) has 18 commands, among them a backtest, a test of which filter in a trading bot does the work, Pine Script conversion and opening range statistics.
+
+If these skills are useful to you, a star on GitHub helps other traders find them.
 
 ## The 14
 
@@ -36,7 +40,7 @@ Another app (claude.ai, ChatGPT, Cursor, VS Code): add `https://proea.app/api/mc
 | `/prop-firm-skill:prop-timemachine` | Challenge Time Machine | Replays your backtest's trades in order against a prop challenge's rules: the day it passes, or the rule and the day that end it. |
 | `/prop-firm-skill:prop-backtest` | Backtest | Rules in plain words turned into a backtest on the bars of a CSV: the indicators on the last bar, the trades and results with an out-of-sample part and the fill rules, then the result's win rate and reward through a Monte Carlo of the next 100 trades. |
 | `/prop-firm-skill:prop-day` | Day planner | Whether the futures market is open and when that changes, when the firm requires you flat, how many contracts fit under its loss limits, what the stop is worth, and whether a roll is near. |
-| `/prop-firm-skill:prop-desk` | FTMO desk | Five checks before a trade on an FTMO account: the killzone now and next, FTMO's news window, where the day's high and low formed most often, the lots the risk allows, and whether holding overnight or over the weekend is allowed; then a go, wait or stand-aside memo with no direction call. |
+| `/prop-firm-skill:prop-desk` | FTMO desk | Five checks before a trade on an FTMO account: the killzone now and next, FTMO's news window, where the day's high and low formed most often, the lots the risk allows, and whether holding overnight or over the weekend is allowed, in one memo with each answer's date. |
 | `/prop-firm-skill:prop-news` | News check | Each trade time checked against a prop firm's news window (FTMO, The5ers or FundedNext), with the release behind any hit and the firm's rule quoted. |
 | `/prop-firm-skill:prop-limits` | Contract caps | One row per futures prop firm: today's contract cap, how many contracts fit under the loss limits for a given stop, what holds the size down, and the date the rules were read. |
 | `/prop-firm-skill:prop-bots` | Bot rules | Each futures prop firm's rule on bots and automated orders, then the trade copier and VPS rules of those that allow them, quoted from the firm's own pages with read dates. |
@@ -99,7 +103,7 @@ Every argument and answer of both replays: [examples/challenge-time-machine.md](
 
 ## Report a rule change
 
-Open an issue with the firm, the rule, what its page says now, the page's address and the date you read it. The tools' answers name the page they were read from. Every tool on the free server: [proea.app/en/mcp](https://proea.app/en/mcp?utm_source=github&utm_medium=readme&utm_campaign=prop_firm_skill&utm_content=server_tools).
+[Open an issue](https://github.com/srarr/prop-firm-skill/issues/new?template=rule-change.md) with the firm, the rule, what its page says now, the page's address and the date you read it. The tools' answers name the page they were read from. Any other answer that isn't right: [report a wrong answer](https://github.com/srarr/prop-firm-skill/issues/new?template=wrong-answer.md). Every tool on the free server: [proea.app/en/mcp](https://proea.app/en/mcp?utm_source=github&utm_medium=readme&utm_campaign=prop_firm_skill&utm_content=server_tools).
 
 ## License
 
