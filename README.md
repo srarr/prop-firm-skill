@@ -65,6 +65,8 @@ prop-limits, prop-bots, prop-firms              (choosing a firm)
 prop-payout, prop-consistency        (at payout)
 ```
 
+On a TradingView chart: the free [Prop Drawdown Lines](https://github.com/srarr/proea-indicators/blob/main/indicators/prop-drawdown-lines/README.md) script draws the daily loss and trailing drawdown limits these skills check (Pine v6, MPL-2.0). Its full toolkit is [Prop Firm Challenge Toolkit, $29 once](https://proea.app/en/indicators/prop?utm_source=github&utm_medium=readme&utm_campaign=prop_firm_skill&utm_content=prop_toolkit).
+
 ## An example, on real prices
 
 GOOG daily bars, 2004-08-19 to 2013-03-01: the GOOG.csv sample that ships with backtesting.py (pip install backtesting; backtesting/test/GOOG.csv). A stock stands in for the futures, forex and CFDs prop firms trade because its prices are free and public: the example shows the replay, not a prop strategy. Run on 2026-12-07 by the same code the server runs.
@@ -85,20 +87,20 @@ jq -Rsc '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"prop_challenge_re
   jq 'if .result == null then (.error | if type == "object" then .message else . end) elif .result.isError then .result.content[0].text else (.result.content[0].text | fromjson | {file, challenge, replay, all_challenges, limits, page}) end'
 ```
 
-Every argument and answer of both replays: [examples/challenge-time-machine.md](examples/challenge-time-machine.md). The same replay in a browser, the file never leaving it: https://proea.app/en/tools/tv-backtest-prop-simulator
+Every argument and answer of both replays: [examples/challenge-time-machine.md](examples/challenge-time-machine.md). The same replay in a browser, the file never leaving it: [Replay your backtest against a prop challenge](https://proea.app/en/tools/tv-backtest-prop-simulator?utm_source=github&utm_medium=readme&utm_campaign=prop_firm_skill&utm_content=replay_browser).
 
 ## Fine print
 
 - Closed trades only: open profit and loss inside a trade, two trades open at once, news, contract-size and payout-stage rules are not replayed. A file's adverse excursion column can be read as a worst-case bound (`worst_open_loss`). Trading days are the days a trade closes; FTMO counts the day a position opens, so with trades held overnight the minimum-days count can differ.
 - Each rule is read from the firm's own page on the date the answer states, simplified to what a replay can check, and firms change their rules: the firm's dashboard decides.
 - A replay of past trades says what those trades would have met, not what the next ones will.
-- The trade file travels to ProEA's server for the answer: it is read in memory and dropped, not stored or logged (https://proea.app/en/legal/privacy). An MT5 report can carry the account holder's name; https://proea.app/en/tools/tv-backtest-prop-simulator reads a file in the browser without sending it.
+- The trade file travels to ProEA's server for the answer: it is read in memory and dropped, not stored or logged ([privacy policy](https://proea.app/en/legal/privacy?utm_source=github&utm_medium=readme&utm_campaign=prop_firm_skill&utm_content=privacy)). An MT5 report can carry the account holder's name; [the browser replay](https://proea.app/en/tools/tv-backtest-prop-simulator?utm_source=github&utm_medium=readme&utm_campaign=prop_firm_skill&utm_content=replay_browser) reads a file in the browser without sending it.
 - Nothing here places a trade or is financial advice.
 
 ## Report a rule change
 
-Open an issue with the firm, the rule, what its page says now, the page's address and the date you read it. The tools' answers name the page they were read from. Every tool on the free server: https://proea.app/en/mcp.
+Open an issue with the firm, the rule, what its page says now, the page's address and the date you read it. The tools' answers name the page they were read from. Every tool on the free server: [proea.app/en/mcp](https://proea.app/en/mcp?utm_source=github&utm_medium=readme&utm_campaign=prop_firm_skill&utm_content=server_tools).
 
 ## License
 
-The files in this repository are MIT licensed. The data the server returns is served by https://proea.app under its terms (https://proea.app/en/legal/terms). The example's prices are not in this repository: get GOOG.csv with backtesting.py (pip install backtesting).
+The files in this repository are MIT licensed. The data the server returns is served by [proea.app](https://proea.app/?utm_source=github&utm_medium=readme&utm_campaign=prop_firm_skill&utm_content=license) under its [terms](https://proea.app/en/legal/terms?utm_source=github&utm_medium=readme&utm_campaign=prop_firm_skill&utm_content=license). The example's prices are not in this repository: get GOOG.csv with backtesting.py (pip install backtesting).
